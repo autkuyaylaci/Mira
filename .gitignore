@@ -1,0 +1,10 @@
+build/
+Windows/
+Play/
+*.p12
+*.jks
+*.apk
+*.aab
+.env
+*.json
+*.bak

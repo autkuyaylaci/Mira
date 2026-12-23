@@ -1,0 +1,364 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mira Notlar</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' blob: data:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; base-uri 'none'; object-src 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#24262b;background:#fafaf9;font:15px "Segoe UI",sans-serif}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;border:0;background:none;border-radius:11px;padding:9px;display:inline-flex;align-items:center;justify-content:center;gap:9px}button:hover,select:hover,.on{background:#171a2110}svg{width:20px;height:20px;flex:none}button:focus-visible{outline:2px solid #b67616}
+aside{position:fixed;inset:0 auto 0 0;width:231px;background:#fff;border-right:1px solid #eee;padding:32px 20px 22px;display:flex;flex-direction:column;overflow:auto}
+.brand,.row{display:flex;align-items:center;gap:10px}.brand{font-size:25px;font-weight:750;letter-spacing:-1px;padding:0 10px}.logo{background:#ffc64c;border-radius:12px;width:36px;height:36px;display:grid;place-items:center;transform:rotate(-6deg);box-shadow:inset 0 -3px #ecaa29}.logo svg{width:25px;height:25px}
+#add,.primary{background:#ffca53;font-weight:600;padding:13px 18px}#add{margin:34px 0 20px}#add:hover,.primary:hover{background:#ffbf33}aside nav button{width:100%;justify-content:flex-start;padding:12px;gap:12px;margin:2px 0;text-align:left}small{margin-left:auto;font-size:12px;color:#757575}aside nav .active{background:#fff1cd;color:#764800;font-weight:600}h4{font-size:11px;letter-spacing:1.5px;color:#888;margin:17px 0 8px;padding-left:11px}hr{border:0;border-top:1px solid #eee;width:100%;margin:18px 0 0}#bottom{margin-top:auto;padding-top:24px}#bottom button{font-size:13px;color:#606269}
+main{margin-left:231px;padding:36px 4vw 60px;max-width:1650px}.spread{justify-content:space-between}h1{font-size:32px;letter-spacing:-1px;margin:0}#count{font-size:14px;color:#888;font-weight:400;letter-spacing:0}#search{display:flex;align-items:center;gap:10px;border:1px solid #e9e9e7;background:white;color:#858585;border-radius:14px;padding:12px 15px;width:min(34vw,360px)}input{background:none;outline:0;border:0;min-width:0;width:100%}#search:focus-within{border-color:#d9aa41}#search input{color:#333}#toolbar{margin:24px 0 18px;font-size:14px;color:#68696c}.seg{padding:3px;background:#eeeeed;border-radius:12px}.seg .on{background:white;box-shadow:0 1px 4px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:18px}article{cursor:pointer;position:relative;border-radius:21px;padding:21px;display:flex;flex-direction:column;min-height:218px;border:1px solid #00000006;transition:.18s;overflow:hidden}article:hover{transform:translateY(-3px);box-shadow:0 9px 22px #3030300d}h2{font-size:19px;letter-spacing:-.4px;margin:11px 0 9px;overflow-wrap:anywhere}.excerpt{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;opacity:.79;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.tag{font-size:12px;font-weight:600;color:#414345;gap:6px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}article footer{margin-top:auto;padding-top:17px;font-size:12px;color:#53575b}article footer svg{width:16px;height:16px}.pin{position:absolute;right:11px;top:10px}.pin svg{width:17px}.pin:not(.marked){opacity:0}article:hover .pin,.pin:focus{opacity:1}.marked svg{fill:currentColor}.art{width:100%;height:105px;display:block;margin:4px 0}.todo{display:flex;align-items:center;gap:9px;margin:6px 0;font-size:14px;overflow-wrap:anywhere}.todo input{width:16px;height:16px;flex:none;accent-color:#303c35;cursor:pointer}.done{text-decoration:line-through;opacity:.55}.list{grid-template-columns:1fr}.list article{min-height:0}.list .art{display:none}.list .excerpt{-webkit-line-clamp:1}.list footer{padding-top:8px}
+dialog{border:none;color:inherit;padding:0;border-radius:23px;box-shadow:0 22px 100px #0002;width:min(820px,94vw);max-height:94vh}dialog::backdrop{background:#171b2455;backdrop-filter:blur(4px)}#paper{display:flex;flex-direction:column;height:min(830px,90vh)}header,.tools{padding:12px 20px;flex-wrap:wrap;border-bottom:1px solid #0001}.tools{gap:3px;padding:6px 20px}.tools button{min-width:34px}.sep{height:20px;width:1px;background:#0002;margin:0 6px}.swatch{padding:0;width:23px;min-width:0!important;height:23px;border-radius:50%;border:1px solid #0002;margin:3px}.chosen{outline:2px solid #424242;outline-offset:2px}.sheet{padding:24px 7%;overflow:auto;flex:1}#title{font-size:30px;font-weight:700;margin-bottom:14px}#body{outline:none;line-height:1.75;font-size:17px;min-height:140px;overflow-wrap:anywhere}#body:empty:before{content:"Bir şeyler yaz…";color:#7778}#body svg{height:180px}#tasks input[type=text]{padding:6px;font-size:16px}.foot{padding:10px 22px;border-top:1px solid #0001;font-size:13px;color:#535456}#canvas{width:100%;touch-action:none;cursor:crosshair;background:radial-gradient(#7773 1px, transparent 1px) 0 0/20px 20px;border-radius:12px}#empty{text-align:center;color:#777;padding:10vh 0}#mobile{display:none}.grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}[hidden]{display:none!important}
+@media(max-width:800px){aside{display:none;z-index:5;box-shadow:0 0 0 100vw #0003}aside.open{display:flex}main{margin:0;padding:22px 4vw}#mobile{display:flex}h1{font-size:23px}#count{display:none}#search{width:40vw}.grid{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.list{grid-template-columns:1fr}article{padding:15px}.pin{top:5px;right:4px}.tools,header{padding:6px}.pin:not(.marked){opacity:.4}#toolbar select{max-width:145px}}
+@media(max-width:530px){.grid{grid-template-columns:1fr}#toolbar{flex-wrap:wrap}#search{width:100%}#top{flex-wrap:wrap}}
+article{border-color:#25293519}article:focus-visible,article:active{outline:3px solid #edaf1e;outline-offset:2px}
+#pens{position:sticky;top:5px;background:#fffffff5;border-radius:18px;box-shadow:0 4px 20px #35302a19;width:fit-content;margin:8px auto;justify-content:center}
+#paper{max-height:94dvh}dialog{max-height:96dvh}
+@media(pointer:coarse){
+button,select,aside nav button,.todo{min-height:48px;min-width:48px}
+.tools button{min-width:44px}.swatch{min-height:30px;min-width:30px!important;margin:7px}
+.pin:not(.marked){opacity:.5}.pin{top:2px;right:3px}
+.todo input{width:22px;height:22px}.tools{padding:4px 8px}
+.sheet{padding:16px 4%}dialog{width:98vw}
+#drawing{min-height:50vh}
+}
+body #pens{gap:5px;position:static;flex-wrap:wrap;justify-content:center;margin:0 auto;padding:6px}
+#canvas{display:block;height:100%;width:100%;background:#f2f3f5;touch-action:none}
+#stage{position:relative;height:55vh;min-height:250px;overflow:hidden;border:1px solid #0002;border-radius:14px}
+#drawing.full{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;background:#fafaf9;padding:6px}
+.full #stage{flex:1;min-height:0}
+dialog:has(.full){width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border-radius:0}
+#boardBar{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;font-size:14px;padding:6px}
+#boardBar button{padding:6px 10px;min-height:38px}#boardBar .on,#pens .on{background:#ffda82}
+#pens .swatch{min-width:23px!important}#boardBar input{width:75px}
+#pair{padding:24px;width:min(460px,92vw);line-height:1.55}#pair input{background:#f0f1f3;padding:12px;margin:5px 0;border-radius:10px}
+#pairState{white-space:pre-line;overflow-wrap:anywhere;font-weight:600}#pair button{margin:6px 4px}
+#pdfInfo{white-space:nowrap}#toolbar{flex-wrap:wrap}
+@media(max-width:600px){#pens button,#boardBar button{min-width:32px;min-height:34px;padding:5px}#pens .swatch{margin:4px}#pens input{max-width:54px}}
+#palette{width:min(410px,94vw);padding:20px}
+#palette label{display:flex;align-items:center;gap:12px;margin:12px 0}
+#palette input{flex:1;width:auto;max-width:220px}
+#favorites{display:flex;gap:6px;overflow-x:auto;padding:6px;min-height:54px}
+#favorites button{flex:none;width:40px;height:40px;min-height:40px}
+#pens #customPen{min-width:44px;margin-left:8px;border:2px solid white;box-shadow:0 0 0 1px #999;font-weight:bold}
+html[data-dark]{color-scheme:dark;--bg:#212429;--surface:#2b3036;--field:#383f47;--text:#eff1f4;--muted:#bfc7d0}
+html[data-dark=black]{--bg:#000;--surface:#101113;--field:#202226}
+[data-dark] body{background:var(--bg);color:var(--text)}
+[data-dark] :is(aside,dialog,#lab,#pens,#search,.seg .on,option){background:var(--surface)!important;color:var(--text);border-color:#ffffff20}
+[data-dark] :is(#activity button,#activity textarea,#activity input,#pair input,.seg,button:hover,select:hover,#bookNav .on){background:var(--field);color:var(--text)}
+[data-dark] :is(#toolbar,#search input,.tag,article footer,.foot,#bottom button,small,#count,#empty,h4,#paperText #body:empty:before){color:var(--muted)}
+[data-dark] :is(#add,button.primary,#activity button.primary,#boardBar .on,#pens .on,.logo,aside nav .active,#garden,#activity .correct,#activity .wrong){color:#24262b}
+[data-dark] #paper header{background:#ffffff08}
+[data-dark] :is(.tools,hr,.foot,article,#stage){border-color:#ffffff21}
+[data-dark] .chosen{outline-color:#ffca53}
+[data-dark] #paperText{color:#f6f7f9}
+#appearance{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:14px}
+#appearance select{max-width:125px;border:1px solid #8885}
+</style>
+<aside><div class="brand"><span class="logo" id="logo"></span>Mira</div><button id="add"></button><nav id="nav"></nav><hr><div class="row spread"><h4>KLASÖRLER</h4><button id="folder"></button></div><nav id="folders"></nav><div id="bottom"><button id="backup"></button><button id="restore"></button><input type="file" id="file" accept=".json" hidden></div></aside>
+<main><div class="row spread" id="top"><div class="row"><button id="mobile"></button><h1 id="heading"></h1><span id="count"></span></div><label id="search"><input type="search" id="query" placeholder="Notlarda ara…" aria-label="Ara"></label></div>
+<div class="row spread" id="toolbar"><div class="row"><button id="quick"></button><button id="sketch" hidden></button></div><div class="row"><select id="sort" aria-label="Sıralama"><option>Son düzenlenen</option><option>Başlık A–Z</option></select><div class="seg"><button id="grid"></button><button id="list"></button></div></div></div>
+<section id="cards" class="grid"></section><div id="empty" hidden></div></main>
+<dialog id="dialog"><div id="paper"><header class="row"><button id="close"></button><select id="where" class="grow" aria-label="Klasör"></select><button id="pinned"></button><button id="remove"></button><button id="finish" class="primary">Bitti</button></header>
+<div class="row tools" id="tools"><button data-cmd="bold" title="Kalın"><b>B</b></button><button data-cmd="italic" title="İtalik"><i>İ</i></button><button data-cmd="underline" title="Altı çizili"><u>A</u></button><button id="bullets" data-cmd="insertUnorderedList"></button><div class="sep"></div><button id="task"></button><button id="draw"></button><div class="sep"></div><span id="colors"></span></div>
+<div class="sheet"><input id="title" placeholder="Başlık" maxlength="160"><div id="body" contenteditable="true"></div><div id="tasks"></div><div id="drawing" hidden><div class="row tools" id="pens"><button id="undo"></button><button id="redo"></button><input type="range" aria-label="Kalem kalınlığı" min="1" max="18" value="3" style="width:90px" id="size"></div><canvas id="canvas" width="1200" height="720"></canvas></div></div><div class="foot row spread"><span id="status" role="status"></span><span id="words"></span></div></div></dialog>
+<input type="file" id="pdfFile" accept="application/pdf" hidden>
+<dialog id="pair"><h2>Cihazları eşitle</h2>
+<p>İki cihazı aynı özel Wi-Fi ağına bağla. Tüm notlar, PDF’ler ve çöp kutusu karşılıklı birleştirilir. Yalnızca kendi cihazlarınla eşitle.</p>
+<div id="pairFields"><input id="ip" placeholder="Tabletin IP adresi" inputmode="decimal"><input id="pairCode" type="password" placeholder="8 haneli kod" inputmode="numeric" maxlength="8"></div>
+<p id="pairState" role="status"></p><button id="pairStart" class="primary">Eşitle</button><button id="pairEnd">Kapat</button>
+<hr><h3>Ortak dosya ile eşitle</h3>
+<p>İki cihazın erişebildiği bir klasörde bir kez Mira-Sync.json oluştur. Her iki cihazda aynı dosyayı seç. Not listesi açıkken yaklaşık 20 saniyede bir birleştirilir. Uygulamayı yeniden açınca dosyayı tekrar seç.</p>
+<p>Dosya şifresizdir. Yalnızca sana özel, yazılabilir bir konum kullan. Bulut klasöründe sağlayıcının koşulları geçerlidir.</p>
+<button id="makeShared">Dosya oluştur</button><button id="linkShared" class="primary">Dosya seç</button>
+<p id="fileState" role="status"></p></dialog>
+<dialog id="privacy" style="padding:28px;max-width:640px;line-height:1.6">
+<h2>Mira Notlar · Gizlilik politikası</h2><p>Mikrofon yalnızca sesli not kaydını başlattığında kullanılır. Kayıtlar ve zaman işaretleri notla birlikte saklanır, yedeklenir ve eşitlenir. Mektuplar tarihine kadar arayüzde gizlenir ancak şifrelenmez.</p>
+<p>Notlar, listeler, klasörler ve çizimler cihazında saklanır. Mira hesap istemez, reklam göstermez, izleme veya analiz hizmeti kullanmaz. Uygulama bu verileri geliştiriciye ya da üçüncü taraflara göndermez.</p>
+<p>Yalnızca eşitlemeyi başlatırsan notların, PDF belgelerin ve çöp kutun yerel ağda eşleştirdiğin diğer cihaza gönderilir. Diğer cihazdaki kopyaları ayrıca yönetmelisin. Silme işlemlerini eşitlemek için not kimliği ve sürüm bilgisi tutulur.</p>
+<p>Yedekler ve ortak eşitleme dosyaları şifrelenmemiş JSON dosyalarıdır. Seçtiğin konum bir bulut sağlayıcısına aitse onun gizlilik koşulları geçerlidir. Yedek yükleme mevcut notların yerini alır.</p>
+<p>Çöpe taşıdığın notlar kalıcı olarak silene kadar saklanır. Android uygulama verilerini temizlemek veya uygulamayı kaldırmak yerel notlarını siler. Dışarı aktardığın yedekleri ayrıca silmelisin.</p>
+<p>Gizlilik soruların için Google Play’de Mira Notlar sayfasındaki Uygulama desteği bölümünden geliştiriciye ulaşabilirsin.</p>
+<form method="dialog"><button class="primary">Kapat</button></form></dialog>
+<dialog id="palette"><div class="row spread"><strong>Kalem ayarları</strong><button id="paletteDone" class="primary">Bitti</button></div>
+<label>Renk <input id="tint" type="color"><button id="star">☆ Favori</button></label>
+<div id="favorites"></div>
+<div id="sliders"></div></dialog>
+<script src="merge.js"></script>
+<script>
+const preference=matchMedia('(prefers-color-scheme: dark)')
+const appearance=document.createElement('label')
+appearance.id='appearance'
+appearance.innerHTML='Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Beyaz</option><option value="slate">Antrasit</option><option value="black">Siyah</option></select>'
+document.getElementById('bottom').prepend(appearance)
+let creator=document.createElement('p')
+creator.textContent='Geliştirici · @autkuyaylaci';creator.style.fontSize='13px'
+document.getElementById('privacy').prepend(creator)
+</script>
+<script>
+const $=id=>document.getElementById(id), paths={
+note:'M5 3h14v14l-4 4H5z M9 8h6M9 12h4M15 21v-4h4',plus:'M5 12h14M12 5v14',pin:'M9 3h6l-1 7 4 4v1H6v-1l4-4zM12 15v6',bin:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7',folder:'M3 6q0-2 2-2h5l3 3h8v12H3z',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',list:'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11',pen:'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4',check:'M4 12l5 5L20 5',box:'M20 12v8H4V4h11M8 10l4 4 9-10',back:'M14 5l-7 7 7 7',down:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',up:'M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4',undo:'M4 11h10q7 0 6 8M9 6l-5 5 5 5',redo:'M20 11H10q-7 0-6 8M15 6l5 5-5 5',menu:'M3 6h18M3 12h18M3 18h18',x:'M6 6l12 12M18 6L6 18'}
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function button(id,k,label,fn,visible=false){let el=$(id);el.title=label;el.innerHTML=icon(k)+(visible?label:'');if(fn)el.onclick=fn}
+const colors=['#ffffff','#fff0bc','#dff0dc','#dceafa','#eee4fb','#ffe1d5'], inks=['#232936','#376cd2','#d34b42','#218556','#df922c']
+const art={
+coast:'<circle cx="222" cy="30" r="22" fill="#ffbf61"/><path fill="#afd4ed" d="M0 63H300V115H0z"/><path fill="#779cb3" d="M0 60L53 28 101 57 155 38 220 68H0z"/><path fill="#39757d" d="M0 44L65 66 93 90 0 100zM300 42L244 65 218 82 300 96z"/><path fill="#fffbec" d="M169 44l-19 30h19zM173 56l12 18h-12z"/><path fill="#31556d" d="M145 77h44l-8 6h-29z"/><path fill="#589cae" d="M0 92Q70 81 150 95T300 89V115H0Z"/>',
+wave:'<path d="M10 57H290M150 8V106" stroke="#988154" stroke-dasharray="4 4"/><path d="M12 57Q46 -28 81 57T150 57T219 57T288 57" stroke="#315baa" fill="none" stroke-width="4" stroke-linecap="round"/>'
+}
+const svg=k=>'<svg class="art" viewBox="0 0 300 115" preserveAspectRatio="xMidYMid meet">'+art[k]+'</svg>'
+const key='mira-notlar-v1',uid=()=>Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')
+const native=window.MiraAndroid || (window.chrome?.webview?.hostObjects?.sync?.notebook)
+const store=native?{
+ getItem(){return native.read()},
+ setItem(k,value){if(!native.write(value))throw Error('Dosya kaydedilemedi')}
+}:localStorage
+let db={folders:['Dersler','Kişisel','Fikirler'],notes:[]},view=-1,cur=null,list=false,ink=0,redo=[],dirty=false
+function note(title='',body='',folder='',color=0,pin=false,items=[],art=''){
+ return {id:uid(),created:Date.now(),title,body,folder,color,pin,items:items.map(([t,d])=>({t,d})),art,lines:[],time:Date.now()-db.notes.length*60000,trash:false}
+}
+let raw=store.getItem(key)
+if(raw)db=validate(JSON.parse(raw))
+else db.notes.push(
+ note('Diferansiyel denklemler','<b>Basit harmonik hareket</b><br>y″ + ω²y = 0','Dersler',1,true,[],'wave'),
+ note('Hafta sonu rotası','Kaş → Kaputaş → Patara','Kişisel',3,true,[],'coast'),
+ note('Bu haftanın planı','','Kişisel',2,false,[['Ders notlarını düzenle',true],['İki örnek soru çöz',false],['Yürüyüşe çık',false],['Kitap oku',false]]),
+ note('Uygulama fikirleri','Bir fikri kaydetmek tek dokunuş sürsün.<br><br><b>Odak modu</b> · Yalnızca sayfa ve kalem.','Fikirler',4),
+ note('Okuma listesi','','Kişisel',5,false,[['Küçük Prens',true],['Olasılıksız',false],['Saatleri Ayarlama Enstitüsü',false]]),
+ note('Mira’ya hoş geldin','Bu kartlar birer örnek. Düzenleyebilir veya silebilirsin.<br><br><b>Ctrl + Enter</b> ile yeni not aç, <b>Ctrl + K</b> ile ara.', '',0))
+if(!raw)db.notes.forEach((n,i)=>{n.id='mira-sample-'+i;n.rev={legacy:0}})
+initializeVersions(db)
+let pendingSave=0
+function save(){
+ clearTimeout(pendingSave);pendingSave=0
+ try{store.setItem(key,JSON.stringify(db));dirty=false;$('status').textContent='Bu cihazda kaydedildi';return true}
+ catch{dirty=true;$('status').textContent='Kayıt başarısız · Yedek al';return false}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&pendingSave)save()})
+window.onbeforeunload=e=>{if(pendingSave)save();if(dirty||recordBusy()){e.preventDefault();e.returnValue=true}}
+function text(n){if(sealed(n))return '';let div=document.createElement('div');div.innerHTML=n.body.replace(/<br>|<\/div>|<\/li>/gi,'\n');return div.textContent}
+const lower=s=>s.toLocaleLowerCase('tr')
+function subset(v){return db.notes.filter(n=>v===-3?n.trash:!n.trash&&(v===-1||v===-2&&n.pin||v>=0&&n.folder===db.folders[v]))}
+function paint(){
+ const labels={'-1':'Tüm notlar','-2':'Sabitlenenler','-3':'Çöp kutusu'}
+ const nav=(v,k)=>'<button data-v="'+v+'" class="'+(v===view?'active':'')+'">'+(v<0?icon(k):'<span style="color:'+inks[(v+1)%5]+'">'+icon('folder')+'</span>')+'<span class="grow">'+esc(labels[v]??db.folders[v])+'</span><small>'+subset(v).length+'</small></button>'
+ $('nav').innerHTML=nav(-1,'note')+nav(-2,'pin')+nav(-3,'bin')
+ $('folders').innerHTML=db.folders.map((_,i)=>nav(i)).join('')
+ $('heading').textContent=labels[view]??db.folders[view]
+ let q=lower($('query').value.trim()), notes=subset(view).filter(n=>lower([n.title,n.folder,plainNote(n)].join(' ')).includes(q))
+ notes.sort((a,b)=>b.pin-a.pin||($('sort').selectedIndex?a.title.localeCompare(b.title,'tr'):b.time-a.time))
+ $('count').textContent=notes.length+' not'
+ $('empty').hidden=!!notes.length
+ $('empty').textContent=q?'Eşleşen not bulunamadı.':view===-3?'Çöp kutusu boş.':'Burada henüz not yok.'
+ $('cards').className='grid'+(list?' list':'')
+ $('grid').classList.toggle('on',!list);$('list').classList.toggle('on',list)
+ $('cards').replaceChildren()
+ for(let n of notes){
+  let el=document.createElement('article');el.tabIndex=0;el.style.background=sheetColor(n.color)
+  let date=new Date(n.time),today=date.toDateString()===new Date().toDateString()
+  el.innerHTML='<div class="tag row"><span class="dot" style="background:'+inks[(db.folders.indexOf(n.folder)+1)%5]+'"></span>'+esc(n.folder||'Genel')+'</div><h2>'+esc(n.title||'Başlıksız not')+'</h2><div class="excerpt">'+esc(text(n))+'</div>'+(n.art?svg(n.art):'')
+  if(n.pdf){let mark=document.createElement('div');mark.className='tag';mark.textContent='PDF · '+n.pages+' sayfa';el.append(mark)}
+  if(n.unlock){let tag=document.createElement('p');tag.textContent=sealed(n)?'🔒 '+new Date(n.unlock).toLocaleDateString('tr'):'✉ Mektubun hazır';el.append(tag)}
+  if(!n.pdf&&n.extra?.length){let tag=document.createElement('small');tag.textContent=(n.extra.length+1)+' sayfa';el.append(tag)}
+  if(!sealed(n)&&n.lines.length){let c=document.createElement('canvas');c.width=500;c.height=300;c.className='art';c.style.objectFit='contain';thumbnail(c,n);el.append(c)}
+  for(let i of (sealed(n)?[]:n.items).slice(0,list?1:4)){
+   let line=document.createElement('label');line.className='todo'+(i.d?' done':'')
+   line.innerHTML='<input type="checkbox" '+(i.d?'checked':'')+(n.trash?' disabled':'')+'>'+esc(i.t)
+   line.onclick=e=>e.stopPropagation()
+   line.onchange=()=>{i.d=!i.d;touch(n);paint()};el.append(line)
+  }
+  let f=document.createElement('footer');f.className='row spread'
+  f.textContent=today?'Bugün, '+date.toLocaleTimeString('tr',{hour:'2-digit',minute:'2-digit'}):date.toLocaleDateString('tr',{month:'short',day:'numeric',year:'numeric'})
+  if(n.trash){
+   for(let [label,fn] of [['Geri al',()=>{n.trash=false;revise(n)}],['Kalıcı sil',()=>{if(confirm('Bu not kalıcı olarak silinsin mi?'))eraseNote(db,n)}]]){
+    let b=document.createElement('button');b.textContent=label;b.onclick=()=>{fn();save();paint()};f.append(b)
+   }
+  }else{
+   f.insertAdjacentHTML('beforeend',n.items.length?'<span>'+n.items.filter(i=>i.d).length+' / '+n.items.length+'</span>':icon(n.lines.length?'pen':'note'))
+   let p=document.createElement('button');p.className='pin'+(n.pin?' marked':'');p.title=n.pin?'Sabitlemeyi kaldır':'Sabitle';p.innerHTML=icon('pin');p.onclick=e=>{e.stopPropagation();n.pin=!n.pin;touch(n);paint()};el.append(p)
+   el.onclick=()=>openNote(n);el.onkeydown=e=>{if(e.target===el&&e.key==='Enter')openNote(n)}
+  }
+  el.append(f);$('cards').append(el)
+ }
+}
+function touch(n){
+ n.time=Date.now();revise(n)
+ if(cur&&db.notes.some(item=>item.pdf||item.clips?.length)){
+  dirty=true;$('status').textContent='Kaydediliyor…'
+  clearTimeout(pendingSave);pendingSave=setTimeout(save,450)
+ }else if(!save()&&!cur)alert('Depolama dolu. Notlarını yedekle.')
+}
+function sync(){
+ if(!cur)return
+ cur.title=$('title').value;sheetData().body=$('body').innerHTML;touch(cur)
+ $('words').textContent=($('body').innerText.match(/\S+/g)||[]).length+' kelime'
+}
+function swatches(id,palette,selected,fn){
+ $(id).querySelectorAll('.swatch').forEach(el=>el.remove())
+ palette.forEach((v,i)=>{let b=document.createElement('button');b.className='swatch'+(i===selected?' chosen':'');b.title=(id==='pens'?'Kalem ':'Kağıt ')+(i+1);b.style.background=v;b.onclick=()=>fn(i);$(id).append(b)})
+}
+function style(){
+ $('paper').style.background=sheetColor(cur.color);$('pinned').classList.toggle('marked',cur.pin)
+ swatches('colors',colors,cur.color,i=>{cur.color=i;style();redraw();sync()})
+ swatches('pens',inks,inks[ink]===penColor?ink:-1,i=>{ink=i;chooseInk(inks[i])})
+ $('pens').append($('customPen'))
+}
+function openNote(n,mode){
+ if(n&&sealed(n)){alert("Mektup "+new Date(n.unlock).toLocaleString("tr")+" tarihinde açılacak.");return}
+ page=1;cur=n||note('','',db.folders[view]||'',0,view===-2);redo=[]
+ if(!n){cur.time=Date.now();db.notes.unshift(cur)}
+ $('where').replaceChildren(...['',...db.folders].map(f=>new Option(f||'Genel',f,false,f===cur.folder)))
+ $('title').value=cur.title;$('body').innerHTML=cur.body
+ $('example')?.remove()
+ if(cur.art){
+  let example=document.createElement('button');example.id='example';example.title='Örnek görseli kaldır';example.style.width='100%'
+  example.innerHTML=svg(cur.art)+icon('x')
+  example.onclick=()=>{cur.art='';example.remove();sync()}
+  $('body').after(example)
+ }
+ $('status').textContent=n?'Bu cihazda kaydedildi':'Yeni not'
+ $('drawing').hidden=!cur.lines.length&&!cur.pdf
+ $('dialog').showModal()
+ $('words').textContent=($('body').innerText.match(/\S+/g)||[]).length+' kelime'
+ style();tasks();startBoard()
+ document.querySelector('.sheet').scrollTop=0
+ beginBook(mode)
+ if(mode==='task')addTask()
+ 
+}
+function closeNote(){
+ if(!cur)return
+ if(recordBusy()){stopRecording();return}
+ stopBoard();resetAudio()
+ if(!cur.title.trim()&&!cur.unlock&&!cur.extra?.length&&!cur.clips?.length&&!text(cur).trim()&&!cur.lines.length&&!sheetData().items.some(i=>i.t.trim())&&!cur.art&&!cur.pdf)db.notes=db.notes.filter(n=>n!==cur)
+ if(!save()){alert('Kaydedilemedi. Depolama alanını kontrol et.');return}
+ cur=null;$('dialog').close();paint()
+}
+function tasks(focus=-1){
+ $('tasks').replaceChildren()
+ sheetData().items.forEach((item,j)=>{
+  let row=document.createElement('div');row.className='todo'
+  row.innerHTML='<input type="checkbox" aria-label="Tamamlandı"><input type="text" placeholder="Liste öğesi"><button title="Kaldır">'+icon('x')+'</button>'
+  let [box,t,b]=row.children
+  box.checked=item.d;t.value=item.t;t.classList.toggle('done',item.d)
+  box.onchange=()=>{item.d=box.checked;t.classList.toggle('done',item.d);sync()}
+  t.oninput=()=>{item.t=t.value;sync()}
+  t.onkeydown=e=>{if(e.key==='Enter'&&!e.ctrlKey){e.preventDefault();addTask(j+1)}}
+  b.onclick=()=>{sheetData().items.splice(j,1);tasks();sync()}
+  $('tasks').append(row);if(focus===j)t.focus()
+ })
+}
+function addTask(j=sheetData().items.length){sheetData().items.splice(j,0,{t:'',d:false});tasks(j);sync()}
+$('logo').innerHTML=icon('note');$('search').insertAdjacentHTML('afterbegin',icon('search'))
+button('add','plus','Yeni not',()=>openNote(),true)
+button('quick','box','Liste',()=>openNote(null,'task'),true)
+$('sketch').hidden=true
+button('folder','plus','Klasör oluştur',()=>{
+ let f=prompt('Yeni klasör adı')?.trim()
+ if(!f)return
+ if(f.length>32||['Genel',...db.folders].some(v=>lower(v)===lower(f)))return alert('En fazla 32 karakterlik farklı bir ad seç.')
+ db.folders.push(f);view=db.folders.length-1;$('query').value='';save();paint()
+})
+const side=document.querySelector('aside')
+button('mobile','menu','Menü',e=>{e.stopPropagation();side.classList.toggle('open')})
+document.addEventListener('click',e=>{if(!side.contains(e.target))side.classList.remove('open')})
+side.onclick=e=>{let b=e.target.closest('[data-v]');if(b){view=+b.dataset.v;$('query').value='';side.classList.remove('open');paint()}}
+button('grid','grid','Kart görünümü',()=>{list=false;paint()})
+button('list','list','Liste görünümü',()=>{list=true;paint()})
+$('sort').onchange=$('query').oninput=paint
+button('close','back','Geri',closeNote);$('finish').onclick=closeNote
+$('dialog').oncancel=e=>{e.preventDefault();closeNote()}
+$('title').oninput=$('body').oninput=sync
+$('body').onpaste=e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}
+$('body').ondrop=e=>e.preventDefault()
+$('where').onchange=e=>{cur.folder=e.target.value;sync()}
+button('pinned','pin','Sabitle / kaldır',()=>{cur.pin=!cur.pin;style();redraw();sync()})
+button('remove','bin','Çöpe taşı',()=>{cur.trash=true;revise(cur);closeNote()})
+button('bullets','list','Madde işaretleri')
+button('task','box','Liste öğesi ekle',()=>addTask())
+$('draw').hidden=true
+button('undo','undo','Çizgiyi geri al',()=>historyMove(cur.lines,redo))
+button('redo','redo','Çizgiyi yinele',()=>historyMove(redo,cur.lines))
+document.querySelectorAll('[data-cmd]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{$('body').focus();document.execCommand(b.dataset.cmd);sync()}})
+document.onkeydown=e=>{
+ if(e.key==='Escape')side.classList.remove('open')
+ if($('lab').open||$('palette').open||$('pair').open||$('privacy').open)return
+ if(!e.ctrlKey)return
+ if(e.key==='Enter'){e.preventDefault();cur?closeNote():openNote()}
+ if(e.key==='k'&&!cur){e.preventDefault();$('query').focus()}
+ if(e.key==='s'&&cur){e.preventDefault();sync()}
+}
+button('backup','down','Yedek indir',()=>{
+ if(window.MiraAndroid){window.MiraAndroid.backup(JSON.stringify(db));return}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}))
+ a.download='Mira-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+},true)
+button('restore','up','Yedek yükle',()=>$('file').click(),true)
+function clean(html){
+ let t=document.createElement('template');t.innerHTML=html
+ for(let el of t.content.querySelectorAll('*')){
+  if(!['DIV','P','B','STRONG','I','EM','U','BR','UL','LI','OL','SPAN'].includes(el.tagName)){el.remove();continue}
+  for(let a of [...el.attributes])el.removeAttribute(a.name)
+ }
+ return t.innerHTML
+}
+function validate(data){
+ let str=s=>typeof s==='string'
+ if(!data.folders.every(str)||!Array.isArray(data.notes))throw Error()
+ for(let n of data.notes){
+  if(![n.title,n.body,n.folder,n.id].every(str)||!Number.isInteger(n.color)||!colors[n.color]||
+   !['','wave','coast'].includes(n.art)||!Number.isFinite(n.time)||
+   !n.items.every(i=>str(i.t)&&typeof i.d==='boolean')||
+   !n.lines.every(l=>Number.isInteger(l.i)&&inks[l.i]&&Number.isFinite(l.w)&&l.p.length&&l.p.every(p=>Array.isArray(p)&&(p.length===2||p.length===3)&&p.every(Number.isFinite))))throw Error()
+  if(n.pdf&&(!str(n.pdf)||!Number.isInteger(n.pages)||n.pages<1))throw Error()
+  n.body=clean(n.body)
+  if(n.extra!==undefined){
+   if(!Array.isArray(n.extra))throw Error()
+   for(const p of n.extra){
+    if(!str(p.body)||!Array.isArray(p.items)||!p.items.every(i=>str(i.t)&&typeof i.d==='boolean'))throw Error()
+    p.body=clean(p.body)
+   }
+  }
+  if(n.clips&&!n.clips.every(k=>str(k.src)&&k.src.startsWith('data:audio/')&&Array.isArray(k.marks)))throw Error()
+ }
+ initializeVersions(data)
+ return data
+}
+$('file').onchange=async e=>{
+ let file=e.target.files[0];if(!file)return;e.target.value=''
+ try{
+  let data=validate(JSON.parse(await file.text()))
+  if(!confirm(data.notes.length+' not içeren yedek mevcut notların yerini alacak. Devam edilsin mi?'))return
+  store.setItem(key,JSON.stringify(data));db=data;dirty=false;view=-1;$('query').value='';paint()
+ }catch{alert('Yedek okunamadı veya yeterli alan yok.')}
+}
+window.onstorage=e=>{if(e.key===key&&e.newValue){if(cur){dirty=true;$('status').textContent='Başka pencere açık, değişiklikler çakışabilir.'}else{db=JSON.parse(e.newValue);view=-1;paint()}}}
+const privacyButton=document.createElement('button')
+privacyButton.textContent='Gizlilik politikası'
+privacyButton.onclick=()=>$('privacy').showModal()
+$('bottom').append(privacyButton)
+</script>
+<script src="board.js"></script>
+<script src="pair.js"></script>
+<script src="notebook.js"></script><script src="neon.js"></script><script src="study.js"></script><script src="audio.js"></script>
+<script>
+function sheetColor(i){
+ return document.documentElement.hasAttribute('data-dark')?[getComputedStyle(document.documentElement).getPropertyValue('--surface').trim(),'#453921','#243d32','#24374a','#39304d','#492f2c'][i]:colors[i]
+}
+function updateTheme(){
+ const root=document.documentElement
+ const system=window.MiraAndroid?window.MiraAndroid.darkMode():preference.matches
+ const t=$('theme').value==='auto'?(system?'slate':'light'):$('theme').value
+ if(t==='light')root.removeAttribute('data-dark')
+ else root.dataset.dark=t
+ if(cur){style();redraw()}
+ paint()
+}
+$('theme').value=localStorage.getItem('mira-theme')||'auto'
+$('theme').onchange=()=>{localStorage.setItem('mira-theme',$('theme').value);updateTheme()}
+preference.addEventListener('change',updateTheme)
+window.addEventListener('focus',updateTheme)
+if(native&&!raw&&!save())throw Error('İlk kayıt yapılamadı')
+updateTheme()
+paint()
+window.ready=true
+</script></html>
